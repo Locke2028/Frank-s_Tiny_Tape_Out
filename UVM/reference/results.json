@@ -1,0 +1,412 @@
+{
+  "description": "Historical evidence from the completed archive-only final_version reproduction. This is not a GitHub-hosted UVM run.",
+  "tool": "Synopsys VCS/URG W-2024.09-SP1, bundled UVM 1.2",
+  "status": "passed",
+  "rtl_sha256": {
+    "tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+    "tiny_bw_core.sv": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+    "tiny_bw_hostif.sv": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+    "tiny_bw_mac.sv": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+    "tt_um_tiny_bw_classifier.sv": "cd9d2af4c29824df4ba29e741b6ab0152460ec64f1a8b8283f59dde371d754e2"
+  },
+  "suites": [
+    {
+      "name": "mac",
+      "module": "tiny_bw_mac",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_mac_test",
+      "waves": false,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261016,
+          "status": "passed",
+          "checks": 17098,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 17,
+          "status": "passed",
+          "checks": 17094,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 42,
+          "status": "passed",
+          "checks": 17098,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "1a1c29f4eeb829464c096e4346386ee1cd25f5764347cd886008c95bcd4ed238",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_mac.sv": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+        "UVM/tiny_bw_mac/interface.sv": "f141997ef9423fc7fe68a4669262118d660ca927803c5067ba84d487fe8ab9c9",
+        "UVM/tiny_bw_mac/package.sv": "bb5cef1ce91663b05e254baaf08cb003d387671550c8078d813fc48b273fe2d6",
+        "UVM/tiny_bw_mac/tb.sv": "b44381b3ba7ac6e74ee5db82b0de95349b6164a2a6feea30351a1832486151e6"
+      }
+    },
+    {
+      "name": "hostif",
+      "module": "tiny_bw_hostif",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_hostif_test",
+      "waves": false,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261016,
+          "status": "passed",
+          "checks": 3668,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 17,
+          "status": "passed",
+          "checks": 3666,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 42,
+          "status": "passed",
+          "checks": 3668,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "ba65a0fd09901af0f1aa01256b7788bc770cc52b8627d1c6ad5ed4404730e547",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_hostif.sv": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+        "UVM/tiny_bw_hostif/interface.sv": "6c1b55470431cf455720fd353143f15b0d00d5c01b85031d6c950402f0e789a5",
+        "UVM/tiny_bw_hostif/package.sv": "30cbb28e8f691fc684c1f077b23139eb3c17011d6338661ec71c2ca7d38b83d1",
+        "UVM/tiny_bw_hostif/tb.sv": "2ad0a5d32569665953d008c956411efb2c0da1affaa3b01e74dcc9a3583384a7"
+      }
+    },
+    {
+      "name": "classifier",
+      "module": "tiny_bw_classifier",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_classifier_test",
+      "waves": false,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261016,
+          "status": "passed",
+          "checks": 149,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 17,
+          "status": "passed",
+          "checks": 149,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 42,
+          "status": "passed",
+          "checks": 149,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "33f25dad332ae92b1583dbc5343317d04665e48f4b123b6cd50788b269c76438",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+        "UVM/tiny_bw_classifier/interface.sv": "1a06f099e0ccb7454d646d692bbf389b7a695eed97f16692078f5a24303ec1d0",
+        "UVM/tiny_bw_classifier/package.sv": "fe493c90b5ae999a2d69726056f1296a338ea7f624253d2fbde9eac3fdcbfe0b",
+        "UVM/tiny_bw_classifier/tb.sv": "f5647ac5d942b2037d249caf9e79b0689906d92b6a8162f621e60a9e5c85d733"
+      }
+    },
+    {
+      "name": "classifier_exhaustive",
+      "module": "tiny_bw_classifier",
+      "seeds": [
+        20261016
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_classifier_exhaustive_test",
+      "waves": true,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261016,
+          "status": "passed",
+          "checks": 262144,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "96f39834615cdb9b7769c07691e138cc610fc236f026ddb8763783e755a13607",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+        "UVM/tiny_bw_classifier/interface.sv": "1a06f099e0ccb7454d646d692bbf389b7a695eed97f16692078f5a24303ec1d0",
+        "UVM/tiny_bw_classifier/package.sv": "fe493c90b5ae999a2d69726056f1296a338ea7f624253d2fbde9eac3fdcbfe0b",
+        "UVM/tiny_bw_classifier/tb.sv": "f5647ac5d942b2037d249caf9e79b0689906d92b6a8162f621e60a9e5c85d733"
+      }
+    },
+    {
+      "name": "core",
+      "module": "tiny_bw_core",
+      "seeds": [
+        20261124,
+        17,
+        42
+      ],
+      "random_cases": 200,
+      "test": "tiny_bw_core_test",
+      "waves": false,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261124,
+          "status": "passed",
+          "checks": 147348,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 17,
+          "status": "passed",
+          "checks": 147796,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 42,
+          "status": "passed",
+          "checks": 148020,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "f9ca75fcb4a527c66d5ba976aec9ea621fde4d4f5a058d0239fa889a2c0e35b6",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+        "src/tiny_bw_core.sv": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+        "src/tiny_bw_mac.sv": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+        "UVM/tiny_bw_core/tb_tiny_bw_core.sv": "5372620a1b1953d28f6af39318e373fe97fe584f104e26f8169b643cb049455e",
+        "UVM/tiny_bw_core/tiny_bw_core_agent.sv": "ef99ef983c02c3f17b078ae683b40adba08c55dbc8928321cc3c740254e9c5cf",
+        "UVM/tiny_bw_core/tiny_bw_core_driver.sv": "7651a010330d8a8d89866714dcc81fc0e2a436a68ddc76a1595cccffdd9fad23",
+        "UVM/tiny_bw_core/tiny_bw_core_env.sv": "66fe2bc54b00564deae429f940e9a1f4ed7afedf25342c754fb0246e317f48fd",
+        "UVM/tiny_bw_core/tiny_bw_core_if.sv": "1f81bed73cc0ebfa5fe4dbe73e5839482c695e8f418d8ba67f55f2fba5fc8b2d",
+        "UVM/tiny_bw_core/tiny_bw_core_item.sv": "62ecbae0a56f7eb67d78801c33719d1d0bedca57beaa911089d62687ac7f643b",
+        "UVM/tiny_bw_core/tiny_bw_core_monitor.sv": "a81aefa2a11914f0d027100ee6c8b65a4ef8cb8093bc3e57cdee21080a47a952",
+        "UVM/tiny_bw_core/tiny_bw_core_sample.sv": "5a8e0545fb92d1ac81d899941bcfe702801c650dfd62b080035c153ef625e6f4",
+        "UVM/tiny_bw_core/tiny_bw_core_scoreboard.sv": "616111f9cd4f5aa2d34c810ff2e6dbe443165ecbed12bbd86087cea0192f13c2",
+        "UVM/tiny_bw_core/tiny_bw_core_sequence.sv": "af0e76039265b5e953af6d16fec2e8438b30586248810a0445928022d6c0906a",
+        "UVM/tiny_bw_core/tiny_bw_core_sequencer.sv": "fbfa47bd1e0bb609e8279c834a3c9324057f65847de54bf77d8f00ca32b29ed5",
+        "UVM/tiny_bw_core/tiny_bw_core_test.sv": "a0532ebb36525e043c3af33e789136dd4df16861a32dd59e6cf07754fdfdfd28",
+        "UVM/tiny_bw_core/tiny_bw_core_uvm_pkg.sv": "45ac15c596a9dd1ba9c922f185bcd27c8a6298725640a0e6c5f25b3670dd19b9"
+      }
+    },
+    {
+      "name": "top",
+      "module": "tt_um_tiny_bw_classifier",
+      "seeds": [
+        20261124,
+        17,
+        42
+      ],
+      "random_cases": 200,
+      "test": "tt_um_tiny_bw_classifier_test",
+      "waves": false,
+      "status": "passed",
+      "runs": [
+        {
+          "seed": 20261124,
+          "status": "passed",
+          "checks": 588882,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 17,
+          "status": "passed",
+          "checks": 588522,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "seed": 42,
+          "status": "passed",
+          "checks": 588804,
+          "functional_coverage_percent": [
+            100.0
+          ],
+          "uvm_report_counts": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 0
+          },
+          "returncode": 0,
+          "timed_out": false
+        }
+      ],
+      "reference_result_sha256": "f0f24ca7e032760a400c0e6ff3ee321fe1c605782652ce58e1ae16cf08db14ad",
+      "compiled_sources_sha256": {
+        "src/tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+        "src/tiny_bw_core.sv": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+        "src/tiny_bw_hostif.sv": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+        "src/tiny_bw_mac.sv": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+        "src/tt_um_tiny_bw_classifier.sv": "cd9d2af4c29824df4ba29e741b6ab0152460ec64f1a8b8283f59dde371d754e2",
+        "UVM/tt_um_tiny_bw_classifier/performance_sequence.sv": "4ee3d05f7ec932915c608b0c8398e31de9df19db31fa9a82fd3a90d3be79b327",
+        "UVM/tt_um_tiny_bw_classifier/performance_trace.sv": "210ceca101862b178b1f130048c5466f5fa8a8205949d83b3e924c60cb15c10f",
+        "UVM/tt_um_tiny_bw_classifier/tb_tt_um_tiny_bw_classifier.sv": "e12c2c55e7c57962ff1d72360473a1dbbfa13043934aebd3de462329f89cbba5",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_agent.sv": "f718f6ccea06f523a358d8eb62684ad955203166359df6580740ca5c018b4706",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_driver.sv": "6da2724682a8707b3d30de4a436390463f8b8aef08854bec1caaebd45c647ed6",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_env.sv": "b17006d95d8802c549bf75b5af3e63603ccd62224841f8a9835717da000b04e7",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_if.sv": "ffbe66b98a1d5f9df805ede81fcec135a5a63ceb0ce7a00682296af4864aac94",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_item.sv": "d12b03e65d0c64001e32d2014dfbb6de1971a90ed589a7fd496bdb376cafc0d0",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_monitor.sv": "1cc0e316468520f667496ce3edb415b1eab808c37e164af5963b123fb2e752a3",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sample.sv": "ce579007f39955d138bec4e5d20c09372038bf063f03ff577458b2b2b96ca877",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_scoreboard.sv": "d1e16503db54512b68b52ff20fb0cf4ce43724320d0d044054b3e8d44db3c0da",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequence.sv": "abae516dd9e8abd7bca6c71fe4999fdfa9aa6495dcbf3b8d6c0694ba3ac3f5c5",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequencer.sv": "4e2da5431c1bbda7c923204a0595f6ee3381407b8ba9bf5c98a8d35c4c20f382",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_test.sv": "7c816be7b8a233a7271614b0856d17b175db70b221d7e9eafe965385d362b800",
+        "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_uvm_pkg.sv": "c925b5b2ff0ec5ffba159860c1f3df812738def101f004116412c233e1fd5231"
+      }
+    }
+  ]
+}

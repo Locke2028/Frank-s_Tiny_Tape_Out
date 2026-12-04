@@ -1,0 +1,15 @@
+Testbench Group List
+
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+100.00 100.00     1      
+
+
+Total groups in report: 4
+-------------------------------------------------------------------------------
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                            
+100.00 100.00    1      100    1        1            64           64                    tiny_bw_core_uvm_pkg::tiny_bw_core_scoreboard::result_coverage  
+100.00 100.00    1      100    1        1            64           64                    tiny_bw_core_uvm_pkg::tiny_bw_core_scoreboard::stream_coverage  
+100.00 100.00    1      100    1        1            64           64                    tiny_bw_core_uvm_pkg::tiny_bw_core_scoreboard::reset_coverage   
+100.00 100.00    1      100    1        1            64           64                    tiny_bw_core_uvm_pkg::tiny_bw_core_scoreboard::command_coverage 
+

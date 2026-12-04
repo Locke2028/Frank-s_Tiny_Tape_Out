@@ -11,3 +11,11 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# Reproducible backend, UVM and CI outputs
+/build/
+/.ci-pdk/
+__pycache__/
+*.py[cod]
+*.vdb/
+*.daidir/

@@ -1,0 +1,18 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 96.96 100.00  96.18  96.60 100.00  92.00 
+
+
+Total modules in report: 7
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                        
+ 91.95 100.00 --      75.86 --     100.00 tt_um_tiny_bw_classifier    
+ 97.17 100.00  95.83 100.00 100.00  90.00 tiny_bw_core                
+100.00 100.00 100.00 100.00 --     100.00 tiny_bw_mac                 
+100.00 100.00 100.00 100.00 --     100.00 tiny_bw_hostif              
+100.00 100.00 100.00 100.00 --     100.00 tiny_bw_clock_gate          
+100.00 --     --     100.00 --     --     tiny_bw_classifier          
+--     --     --     --     --     --     tb_tt_um_tiny_bw_classifier 
+

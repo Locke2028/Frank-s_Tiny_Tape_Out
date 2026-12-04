@@ -1,19 +1,11 @@
 name: fpga
-
-on:
-  push:
-    # Comment out (or remove) the following line to run the FPGA workflow on every push:
-    branches: none
-  workflow_dispatch:
-
+on: [workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   fpga:
-    runs-on: ubuntu-26.04
+    name: Template FPGA target (not part of the final ASIC reproduction)
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
     steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
-      - name: FPGA bitstream for TT ASIC Sim (ICE40UP5K)
-        uses: TinyTapeout/tt-gds-action/fpga/ice40up5k@ttsky27a
+      - run: echo "This project targets the recorded SKY130 ASIC implementation."

@@ -1,0 +1,7 @@
+{
+  "tiny_bw_classifier.sv": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+  "tiny_bw_core.sv": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+  "tiny_bw_hostif.sv": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+  "tiny_bw_mac.sv": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+  "tt_um_tiny_bw_classifier.sv": "cd9d2af4c29824df4ba29e741b6ab0152460ec64f1a8b8283f59dde371d754e2"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "suites": [
+    {
+      "name": "mac",
+      "module": "tiny_bw_mac",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_mac_test",
+      "waves": false
+    },
+    {
+      "name": "hostif",
+      "module": "tiny_bw_hostif",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_hostif_test",
+      "waves": false
+    },
+    {
+      "name": "classifier",
+      "module": "tiny_bw_classifier",
+      "seeds": [
+        20261016,
+        17,
+        42
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_classifier_test",
+      "waves": false
+    },
+    {
+      "name": "classifier_exhaustive",
+      "module": "tiny_bw_classifier",
+      "seeds": [
+        20261016
+      ],
+      "random_cases": 100,
+      "test": "tiny_bw_classifier_exhaustive_test",
+      "waves": true
+    },
+    {
+      "name": "core",
+      "module": "tiny_bw_core",
+      "seeds": [
+        20261124,
+        17,
+        42
+      ],
+      "random_cases": 200,
+      "test": "tiny_bw_core_test",
+      "waves": false
+    },
+    {
+      "name": "top",
+      "module": "tt_um_tiny_bw_classifier",
+      "seeds": [
+        20261124,
+        17,
+        42
+      ],
+      "random_cases": 200,
+      "test": "tt_um_tiny_bw_classifier_test",
+      "waves": false
+    }
+  ]
+}

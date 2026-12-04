@@ -1,0 +1,510 @@
+{
+  "archive_sha256": "5600aa97706a0f39604d07efeb504c0a32572eb6cf4596cb38246786a744b15b",
+  "source": "Completed archive-only reproduction, tag final_version, matching ff_metal_batch3_core.",
+  "files": [
+    {
+      "file": "src/tiny_bw_classifier.sv",
+      "sha256": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/rtl/tiny_bw_classifier.sv",
+      "reference_sha256": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+      "adaptation": null
+    },
+    {
+      "file": "src/tiny_bw_core.sv",
+      "sha256": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/rtl/tiny_bw_core.sv",
+      "reference_sha256": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+      "adaptation": null
+    },
+    {
+      "file": "src/tiny_bw_hostif.sv",
+      "sha256": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/rtl/tiny_bw_hostif.sv",
+      "reference_sha256": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+      "adaptation": null
+    },
+    {
+      "file": "src/tiny_bw_mac.sv",
+      "sha256": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/rtl/tiny_bw_mac.sv",
+      "reference_sha256": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+      "adaptation": null
+    },
+    {
+      "file": "src/tt_um_tiny_bw_classifier.sv",
+      "sha256": "cd9d2af4c29824df4ba29e741b6ab0152460ec64f1a8b8283f59dde371d754e2",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/rtl/tt_um_tiny_bw_classifier.sv",
+      "reference_sha256": "cd9d2af4c29824df4ba29e741b6ab0152460ec64f1a8b8283f59dde371d754e2",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_mac/files.f",
+      "sha256": "ae35845878039f4b97432431e3b4432c9853e5e0339df6fdf9ce12f6277c28d8",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/verification/uvm/tiny_bw_mac/files.f",
+      "reference_sha256": "af2dc6d65b345c774625e956522ac29350eb176d8bda5a6b46f6ee91d1aa14e7",
+      "adaptation": "Relocate filelist paths: verification/uvm -> UVM; rtl -> src. No compilation order changed."
+    },
+    {
+      "file": "UVM/tiny_bw_mac/interface.sv",
+      "sha256": "f141997ef9423fc7fe68a4669262118d660ca927803c5067ba84d487fe8ab9c9",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/verification/uvm/tiny_bw_mac/interface.sv",
+      "reference_sha256": "f141997ef9423fc7fe68a4669262118d660ca927803c5067ba84d487fe8ab9c9",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_mac/package.sv",
+      "sha256": "bb5cef1ce91663b05e254baaf08cb003d387671550c8078d813fc48b273fe2d6",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/verification/uvm/tiny_bw_mac/package.sv",
+      "reference_sha256": "bb5cef1ce91663b05e254baaf08cb003d387671550c8078d813fc48b273fe2d6",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_mac/tb.sv",
+      "sha256": "b44381b3ba7ac6e74ee5db82b0de95349b6164a2a6feea30351a1832486151e6",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/verification/uvm/tiny_bw_mac/tb.sv",
+      "reference_sha256": "b44381b3ba7ac6e74ee5db82b0de95349b6164a2a6feea30351a1832486151e6",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/mac/coverage/dashboard.txt",
+      "sha256": "03cba0b039a562e0b033dd1b8f81b70d220ba04625d8e224c770d898547f2dbb",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/build/uvm/final_version/tiny_bw_mac/coverage_report/dashboard.txt",
+      "reference_sha256": "1b1b428d915aa2c2fdbf29792d3dcbc1731469e01aed8c87c48a41be893aca73",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/mac/coverage/hierarchy.txt",
+      "sha256": "63eb865ad6449d9935e2c5ec440e0ac2cad81ddd587859a779b7b121ae0452ac",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/build/uvm/final_version/tiny_bw_mac/coverage_report/hierarchy.txt",
+      "reference_sha256": "63eb865ad6449d9935e2c5ec440e0ac2cad81ddd587859a779b7b121ae0452ac",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/mac/coverage/modlist.txt",
+      "sha256": "66409853f676ae1b2c85840241944aac91743f93bc9fb0ea5d8264ea40b13c9e",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/build/uvm/final_version/tiny_bw_mac/coverage_report/modlist.txt",
+      "reference_sha256": "66409853f676ae1b2c85840241944aac91743f93bc9fb0ea5d8264ea40b13c9e",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/mac/coverage/groups.txt",
+      "sha256": "b5e2a4a9bcd0c455edd8c8e5d640a6b1c2b16fc06a95a86dea3fd7bd99ec9295",
+      "reference_file": "experiments/reproduction_final_version/uvm/mac/build/uvm/final_version/tiny_bw_mac/coverage_report/groups.txt",
+      "reference_sha256": "b5e2a4a9bcd0c455edd8c8e5d640a6b1c2b16fc06a95a86dea3fd7bd99ec9295",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_hostif/files.f",
+      "sha256": "de87e8720443c634f6099df5beb53ff747f27ebdb96dd91c97330ff3bf12254f",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/verification/uvm/tiny_bw_hostif/files.f",
+      "reference_sha256": "8cfa6c2e86191eb37c626bf9565556ac890032507c725ff458d306b851ea78a3",
+      "adaptation": "Relocate filelist paths: verification/uvm -> UVM; rtl -> src. No compilation order changed."
+    },
+    {
+      "file": "UVM/tiny_bw_hostif/interface.sv",
+      "sha256": "6c1b55470431cf455720fd353143f15b0d00d5c01b85031d6c950402f0e789a5",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/verification/uvm/tiny_bw_hostif/interface.sv",
+      "reference_sha256": "6c1b55470431cf455720fd353143f15b0d00d5c01b85031d6c950402f0e789a5",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_hostif/package.sv",
+      "sha256": "30cbb28e8f691fc684c1f077b23139eb3c17011d6338661ec71c2ca7d38b83d1",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/verification/uvm/tiny_bw_hostif/package.sv",
+      "reference_sha256": "30cbb28e8f691fc684c1f077b23139eb3c17011d6338661ec71c2ca7d38b83d1",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_hostif/tb.sv",
+      "sha256": "2ad0a5d32569665953d008c956411efb2c0da1affaa3b01e74dcc9a3583384a7",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/verification/uvm/tiny_bw_hostif/tb.sv",
+      "reference_sha256": "2ad0a5d32569665953d008c956411efb2c0da1affaa3b01e74dcc9a3583384a7",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/hostif/coverage/dashboard.txt",
+      "sha256": "76273213d3be5b5138607bd3396b59273efa0c7cda479175724565970d04da0c",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/build/uvm/final_version/tiny_bw_hostif/coverage_report/dashboard.txt",
+      "reference_sha256": "3fe1b43338d06f5707190cf59fcf2f23bed0d9a271b1f3b45bae4722f14cff37",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/hostif/coverage/hierarchy.txt",
+      "sha256": "33c07fcf69ab98642bcc27a83705eb003a77574f1d06fc70ec5f3049466694d1",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/build/uvm/final_version/tiny_bw_hostif/coverage_report/hierarchy.txt",
+      "reference_sha256": "33c07fcf69ab98642bcc27a83705eb003a77574f1d06fc70ec5f3049466694d1",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/hostif/coverage/modlist.txt",
+      "sha256": "f9fc71648a5828a5d926e5e566b4226355822bd5d6e51e22a79755d6f41860c6",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/build/uvm/final_version/tiny_bw_hostif/coverage_report/modlist.txt",
+      "reference_sha256": "f9fc71648a5828a5d926e5e566b4226355822bd5d6e51e22a79755d6f41860c6",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/hostif/coverage/groups.txt",
+      "sha256": "df47ee2503d5a2da8cbc74e4cbbd76a2cbf0e49fbffb212bd7ffdb72d0106e64",
+      "reference_file": "experiments/reproduction_final_version/uvm/hostif/build/uvm/final_version/tiny_bw_hostif/coverage_report/groups.txt",
+      "reference_sha256": "df47ee2503d5a2da8cbc74e4cbbd76a2cbf0e49fbffb212bd7ffdb72d0106e64",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_classifier/files.f",
+      "sha256": "50eb3256014e568aff75ec081d4a43f522eff792c9df976ddfbd4f8034ddd3d9",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/verification/uvm/tiny_bw_classifier/files.f",
+      "reference_sha256": "8b351c3599b08dad381ac303e1a78a8e8bc7bf26901a5f3a555279c063ae0849",
+      "adaptation": "Relocate filelist paths: verification/uvm -> UVM; rtl -> src. No compilation order changed."
+    },
+    {
+      "file": "UVM/tiny_bw_classifier/interface.sv",
+      "sha256": "1a06f099e0ccb7454d646d692bbf389b7a695eed97f16692078f5a24303ec1d0",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/verification/uvm/tiny_bw_classifier/interface.sv",
+      "reference_sha256": "1a06f099e0ccb7454d646d692bbf389b7a695eed97f16692078f5a24303ec1d0",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_classifier/package.sv",
+      "sha256": "fe493c90b5ae999a2d69726056f1296a338ea7f624253d2fbde9eac3fdcbfe0b",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/verification/uvm/tiny_bw_classifier/package.sv",
+      "reference_sha256": "fe493c90b5ae999a2d69726056f1296a338ea7f624253d2fbde9eac3fdcbfe0b",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_classifier/tb.sv",
+      "sha256": "f5647ac5d942b2037d249caf9e79b0689906d92b6a8162f621e60a9e5c85d733",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/verification/uvm/tiny_bw_classifier/tb.sv",
+      "reference_sha256": "f5647ac5d942b2037d249caf9e79b0689906d92b6a8162f621e60a9e5c85d733",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier/coverage/dashboard.txt",
+      "sha256": "aacfdae069c7583c66873d4bdb98c2d0c95d9305175c1ce0af14d79485f07235",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/build/uvm/final_version/tiny_bw_classifier/coverage_report/dashboard.txt",
+      "reference_sha256": "650aaade358944fcd495e564a57c59aff39b0d65546543efa6af5dca47409aea",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/classifier/coverage/hierarchy.txt",
+      "sha256": "e58b72cd383d0ab702b73e6aaca954be87ad79b39d928e3dfb6050e842e6a40f",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/build/uvm/final_version/tiny_bw_classifier/coverage_report/hierarchy.txt",
+      "reference_sha256": "e58b72cd383d0ab702b73e6aaca954be87ad79b39d928e3dfb6050e842e6a40f",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier/coverage/modlist.txt",
+      "sha256": "e1ce331253be94f77edfe120152755e74bd27c357047e345f53240b908d2a0f1",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/build/uvm/final_version/tiny_bw_classifier/coverage_report/modlist.txt",
+      "reference_sha256": "e1ce331253be94f77edfe120152755e74bd27c357047e345f53240b908d2a0f1",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier/coverage/groups.txt",
+      "sha256": "f62bc83ac4f5ace4a27dcfd4a8427491386e04c2b699e3a873c38b1d1915a352",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier/build/uvm/final_version/tiny_bw_classifier/coverage_report/groups.txt",
+      "reference_sha256": "f62bc83ac4f5ace4a27dcfd4a8427491386e04c2b699e3a873c38b1d1915a352",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier_exhaustive/coverage/dashboard.txt",
+      "sha256": "a1c2a271460263f948a8b7a229b4925de18bda5acfb9e7103fb4b2543e2b5d83",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier_exhaustive/build/uvm/final_version/tiny_bw_classifier/coverage_report/dashboard.txt",
+      "reference_sha256": "cec015a04d605e095b59c2490d7dc9553a8a4a1c010383378a65b874ddae5beb",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/classifier_exhaustive/coverage/hierarchy.txt",
+      "sha256": "e58b72cd383d0ab702b73e6aaca954be87ad79b39d928e3dfb6050e842e6a40f",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier_exhaustive/build/uvm/final_version/tiny_bw_classifier/coverage_report/hierarchy.txt",
+      "reference_sha256": "e58b72cd383d0ab702b73e6aaca954be87ad79b39d928e3dfb6050e842e6a40f",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier_exhaustive/coverage/modlist.txt",
+      "sha256": "e1ce331253be94f77edfe120152755e74bd27c357047e345f53240b908d2a0f1",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier_exhaustive/build/uvm/final_version/tiny_bw_classifier/coverage_report/modlist.txt",
+      "reference_sha256": "e1ce331253be94f77edfe120152755e74bd27c357047e345f53240b908d2a0f1",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/classifier_exhaustive/coverage/groups.txt",
+      "sha256": "f62bc83ac4f5ace4a27dcfd4a8427491386e04c2b699e3a873c38b1d1915a352",
+      "reference_file": "experiments/reproduction_final_version/uvm/classifier_exhaustive/build/uvm/final_version/tiny_bw_classifier/coverage_report/groups.txt",
+      "reference_sha256": "f62bc83ac4f5ace4a27dcfd4a8427491386e04c2b699e3a873c38b1d1915a352",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/files.f",
+      "sha256": "5bdc54058084fc549747bee64a1ad1dfe6c9224a82b5f20f32667ef5b151f519",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/files.f",
+      "reference_sha256": "5c61735aff0779cd04b725ba30df277753740c6d0b978864fb1eab1864034c35",
+      "adaptation": "Relocate filelist paths: verification/uvm -> UVM; rtl -> src. No compilation order changed."
+    },
+    {
+      "file": "UVM/tiny_bw_core/tb_tiny_bw_core.sv",
+      "sha256": "5372620a1b1953d28f6af39318e373fe97fe584f104e26f8169b643cb049455e",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tb_tiny_bw_core.sv",
+      "reference_sha256": "5372620a1b1953d28f6af39318e373fe97fe584f104e26f8169b643cb049455e",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_agent.sv",
+      "sha256": "ef99ef983c02c3f17b078ae683b40adba08c55dbc8928321cc3c740254e9c5cf",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_agent.sv",
+      "reference_sha256": "ef99ef983c02c3f17b078ae683b40adba08c55dbc8928321cc3c740254e9c5cf",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_driver.sv",
+      "sha256": "7651a010330d8a8d89866714dcc81fc0e2a436a68ddc76a1595cccffdd9fad23",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_driver.sv",
+      "reference_sha256": "7651a010330d8a8d89866714dcc81fc0e2a436a68ddc76a1595cccffdd9fad23",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_env.sv",
+      "sha256": "66fe2bc54b00564deae429f940e9a1f4ed7afedf25342c754fb0246e317f48fd",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_env.sv",
+      "reference_sha256": "66fe2bc54b00564deae429f940e9a1f4ed7afedf25342c754fb0246e317f48fd",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_if.sv",
+      "sha256": "1f81bed73cc0ebfa5fe4dbe73e5839482c695e8f418d8ba67f55f2fba5fc8b2d",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_if.sv",
+      "reference_sha256": "1f81bed73cc0ebfa5fe4dbe73e5839482c695e8f418d8ba67f55f2fba5fc8b2d",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_item.sv",
+      "sha256": "62ecbae0a56f7eb67d78801c33719d1d0bedca57beaa911089d62687ac7f643b",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_item.sv",
+      "reference_sha256": "62ecbae0a56f7eb67d78801c33719d1d0bedca57beaa911089d62687ac7f643b",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_monitor.sv",
+      "sha256": "a81aefa2a11914f0d027100ee6c8b65a4ef8cb8093bc3e57cdee21080a47a952",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_monitor.sv",
+      "reference_sha256": "a81aefa2a11914f0d027100ee6c8b65a4ef8cb8093bc3e57cdee21080a47a952",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_sample.sv",
+      "sha256": "5a8e0545fb92d1ac81d899941bcfe702801c650dfd62b080035c153ef625e6f4",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_sample.sv",
+      "reference_sha256": "5a8e0545fb92d1ac81d899941bcfe702801c650dfd62b080035c153ef625e6f4",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_scoreboard.sv",
+      "sha256": "616111f9cd4f5aa2d34c810ff2e6dbe443165ecbed12bbd86087cea0192f13c2",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_scoreboard.sv",
+      "reference_sha256": "616111f9cd4f5aa2d34c810ff2e6dbe443165ecbed12bbd86087cea0192f13c2",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_sequence.sv",
+      "sha256": "af0e76039265b5e953af6d16fec2e8438b30586248810a0445928022d6c0906a",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_sequence.sv",
+      "reference_sha256": "af0e76039265b5e953af6d16fec2e8438b30586248810a0445928022d6c0906a",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_sequencer.sv",
+      "sha256": "fbfa47bd1e0bb609e8279c834a3c9324057f65847de54bf77d8f00ca32b29ed5",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_sequencer.sv",
+      "reference_sha256": "fbfa47bd1e0bb609e8279c834a3c9324057f65847de54bf77d8f00ca32b29ed5",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_test.sv",
+      "sha256": "a0532ebb36525e043c3af33e789136dd4df16861a32dd59e6cf07754fdfdfd28",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_test.sv",
+      "reference_sha256": "a0532ebb36525e043c3af33e789136dd4df16861a32dd59e6cf07754fdfdfd28",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tiny_bw_core/tiny_bw_core_uvm_pkg.sv",
+      "sha256": "45ac15c596a9dd1ba9c922f185bcd27c8a6298725640a0e6c5f25b3670dd19b9",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/verification/uvm/tiny_bw_core/tiny_bw_core_uvm_pkg.sv",
+      "reference_sha256": "45ac15c596a9dd1ba9c922f185bcd27c8a6298725640a0e6c5f25b3670dd19b9",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/core/coverage/dashboard.txt",
+      "sha256": "3b97650e77a0bc56ee1e3e1ff1bf4e493305e65982aad92c80fba7a7b6d4669e",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/build/uvm/final_version/tiny_bw_core/coverage_report/dashboard.txt",
+      "reference_sha256": "ebfb15f50616f96ceb0b7971ae1f76e8335dbe86b41baab497b61f13f5c8d532",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/core/coverage/hierarchy.txt",
+      "sha256": "845e7bf1d4e4eac25f07f215f886d555971bbd9261c41491472d06d0edb3cda3",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/build/uvm/final_version/tiny_bw_core/coverage_report/hierarchy.txt",
+      "reference_sha256": "845e7bf1d4e4eac25f07f215f886d555971bbd9261c41491472d06d0edb3cda3",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/core/coverage/modlist.txt",
+      "sha256": "8fdb7575b900f2d4708371f2706325955ab3caa15fec7a537dc44d924687b149",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/build/uvm/final_version/tiny_bw_core/coverage_report/modlist.txt",
+      "reference_sha256": "8fdb7575b900f2d4708371f2706325955ab3caa15fec7a537dc44d924687b149",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/core/coverage/groups.txt",
+      "sha256": "1c9228ac715b89939a9aa4819839c11726968bf8213dc583c699fc32d2ded9fa",
+      "reference_file": "experiments/reproduction_final_version/uvm/core/build/uvm/final_version/tiny_bw_core/coverage_report/groups.txt",
+      "reference_sha256": "1c9228ac715b89939a9aa4819839c11726968bf8213dc583c699fc32d2ded9fa",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/files.f",
+      "sha256": "c2042574f3a4c593fce945653bf1e87cf6b7c2ebf57f541aa434b0a2aeec0074",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/files.f",
+      "reference_sha256": "2cf52d32873e1510b5c7908d434f6cc7a86058c52f03bc9ab4d06be3793e2eca",
+      "adaptation": "Relocate filelist paths: verification/uvm -> UVM; rtl -> src. No compilation order changed."
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/performance_sequence.sv",
+      "sha256": "4ee3d05f7ec932915c608b0c8398e31de9df19db31fa9a82fd3a90d3be79b327",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/performance_sequence.sv",
+      "reference_sha256": "4ee3d05f7ec932915c608b0c8398e31de9df19db31fa9a82fd3a90d3be79b327",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/performance_trace.sv",
+      "sha256": "210ceca101862b178b1f130048c5466f5fa8a8205949d83b3e924c60cb15c10f",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/performance_trace.sv",
+      "reference_sha256": "210ceca101862b178b1f130048c5466f5fa8a8205949d83b3e924c60cb15c10f",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tb_tt_um_tiny_bw_classifier.sv",
+      "sha256": "e12c2c55e7c57962ff1d72360473a1dbbfa13043934aebd3de462329f89cbba5",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tb_tt_um_tiny_bw_classifier.sv",
+      "reference_sha256": "e12c2c55e7c57962ff1d72360473a1dbbfa13043934aebd3de462329f89cbba5",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_agent.sv",
+      "sha256": "f718f6ccea06f523a358d8eb62684ad955203166359df6580740ca5c018b4706",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_agent.sv",
+      "reference_sha256": "f718f6ccea06f523a358d8eb62684ad955203166359df6580740ca5c018b4706",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_driver.sv",
+      "sha256": "6da2724682a8707b3d30de4a436390463f8b8aef08854bec1caaebd45c647ed6",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_driver.sv",
+      "reference_sha256": "6da2724682a8707b3d30de4a436390463f8b8aef08854bec1caaebd45c647ed6",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_env.sv",
+      "sha256": "b17006d95d8802c549bf75b5af3e63603ccd62224841f8a9835717da000b04e7",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_env.sv",
+      "reference_sha256": "b17006d95d8802c549bf75b5af3e63603ccd62224841f8a9835717da000b04e7",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_if.sv",
+      "sha256": "ffbe66b98a1d5f9df805ede81fcec135a5a63ceb0ce7a00682296af4864aac94",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_if.sv",
+      "reference_sha256": "ffbe66b98a1d5f9df805ede81fcec135a5a63ceb0ce7a00682296af4864aac94",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_item.sv",
+      "sha256": "d12b03e65d0c64001e32d2014dfbb6de1971a90ed589a7fd496bdb376cafc0d0",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_item.sv",
+      "reference_sha256": "d12b03e65d0c64001e32d2014dfbb6de1971a90ed589a7fd496bdb376cafc0d0",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_monitor.sv",
+      "sha256": "1cc0e316468520f667496ce3edb415b1eab808c37e164af5963b123fb2e752a3",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_monitor.sv",
+      "reference_sha256": "1cc0e316468520f667496ce3edb415b1eab808c37e164af5963b123fb2e752a3",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sample.sv",
+      "sha256": "ce579007f39955d138bec4e5d20c09372038bf063f03ff577458b2b2b96ca877",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sample.sv",
+      "reference_sha256": "ce579007f39955d138bec4e5d20c09372038bf063f03ff577458b2b2b96ca877",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_scoreboard.sv",
+      "sha256": "d1e16503db54512b68b52ff20fb0cf4ce43724320d0d044054b3e8d44db3c0da",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_scoreboard.sv",
+      "reference_sha256": "d1e16503db54512b68b52ff20fb0cf4ce43724320d0d044054b3e8d44db3c0da",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequence.sv",
+      "sha256": "abae516dd9e8abd7bca6c71fe4999fdfa9aa6495dcbf3b8d6c0694ba3ac3f5c5",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequence.sv",
+      "reference_sha256": "abae516dd9e8abd7bca6c71fe4999fdfa9aa6495dcbf3b8d6c0694ba3ac3f5c5",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequencer.sv",
+      "sha256": "4e2da5431c1bbda7c923204a0595f6ee3381407b8ba9bf5c98a8d35c4c20f382",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_sequencer.sv",
+      "reference_sha256": "4e2da5431c1bbda7c923204a0595f6ee3381407b8ba9bf5c98a8d35c4c20f382",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_test.sv",
+      "sha256": "7c816be7b8a233a7271614b0856d17b175db70b221d7e9eafe965385d362b800",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_test.sv",
+      "reference_sha256": "7c816be7b8a233a7271614b0856d17b175db70b221d7e9eafe965385d362b800",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_uvm_pkg.sv",
+      "sha256": "c925b5b2ff0ec5ffba159860c1f3df812738def101f004116412c233e1fd5231",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_uvm_pkg.sv",
+      "reference_sha256": "c925b5b2ff0ec5ffba159860c1f3df812738def101f004116412c233e1fd5231",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/top/coverage/dashboard.txt",
+      "sha256": "8ce08d54280d583ed97dba427e41c38933991244e725ccbeaf3e419899450ecf",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/build/uvm/final_version/tt_um_tiny_bw_classifier/coverage_report/dashboard.txt",
+      "reference_sha256": "e7dab47626e4e6bbc566857382e2f96907eb327da15bf46a4368ecd0d0493f6f",
+      "adaptation": "Native URG text; only the command-line absolute output directory is replaced with a portable repository-relative path."
+    },
+    {
+      "file": "UVM/reference/top/coverage/hierarchy.txt",
+      "sha256": "c92eda054fc3ddf931511f470d040ff738c916d3c172671aa5518d852c6fe16b",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/build/uvm/final_version/tt_um_tiny_bw_classifier/coverage_report/hierarchy.txt",
+      "reference_sha256": "c92eda054fc3ddf931511f470d040ff738c916d3c172671aa5518d852c6fe16b",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/top/coverage/modlist.txt",
+      "sha256": "c026a139fc1768f4362c3dfeef9c0508d37b28e2daeb0b221bb6bc96f80c0a5d",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/build/uvm/final_version/tt_um_tiny_bw_classifier/coverage_report/modlist.txt",
+      "reference_sha256": "c026a139fc1768f4362c3dfeef9c0508d37b28e2daeb0b221bb6bc96f80c0a5d",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/reference/top/coverage/groups.txt",
+      "sha256": "3bccd8fded9d70c0305534ad123d10be9ddbfcc19254f71646e3333f2b35aecf",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/build/uvm/final_version/tt_um_tiny_bw_classifier/coverage_report/groups.txt",
+      "reference_sha256": "3bccd8fded9d70c0305534ad123d10be9ddbfcc19254f71646e3333f2b35aecf",
+      "adaptation": null
+    },
+    {
+      "file": "UVM/run.py",
+      "sha256": "4aca2a2b9d3bee3ae47f94d8f013625fe14e23f9cbbd4d98b1aeada3e34fc4b2",
+      "reference_file": "experiments/reproduction_final_version/uvm/top/verification/uvm/run.py",
+      "reference_sha256": "fe2030a6e2667a54184a4687ece00e9a330e16d10f92f53e5b80b077a6f7ab6b",
+      "adaptation": "Portable root and src paths; all VCS flags, simulation checking and coverage generation retained."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
++incdir+UVM/tt_um_tiny_bw_classifier
+src/tiny_bw_mac.sv
+src/tiny_bw_classifier.sv
+src/tiny_bw_core.sv
+src/tiny_bw_hostif.sv
+src/tt_um_tiny_bw_classifier.sv
+UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_if.sv
+UVM/tt_um_tiny_bw_classifier/tt_um_tiny_bw_classifier_uvm_pkg.sv
+UVM/tt_um_tiny_bw_classifier/tb_tt_um_tiny_bw_classifier.sv

@@ -1,0 +1,22 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH                 
+ 99.49 100.00 100.00 100.00 100.00  97.44 tb_tiny_bw_core 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH     
+   99.49 100.00 100.00 100.00 100.00  97.44 dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH                
+    100.00 --     --     100.00 --     --     u_classifier   
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_biases  
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_mac     
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_pixels  
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_scores  
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_weight0 
+    100.00 100.00 100.00 100.00 --     100.00 u_gate_weight1 
+    100.00 100.00 100.00 100.00 --     100.00 u_mac          
+

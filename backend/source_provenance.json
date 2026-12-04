@@ -1,0 +1,151 @@
+{
+  "origin": "validated archive reproduction of ff_metal_batch3_core",
+  "original_archive_sha256": "5600aa97706a0f39604d07efeb504c0a32572eb6cf4596cb38246786a744b15b",
+  "adaptation": "Only project, PDK and final RTL root paths replaced by explicit runtime tokens. Tool settings, baseline RTL and ECO delta unchanged.",
+  "files": [
+    {
+      "file": "project/experiments/backend_full_explore_20261126/config_final_version.json",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/config_final_version.json",
+      "source_sha256": "983eb630294c203b9bf1841dbac7656470e775be5371a3edae1c3e429ed1bbd3",
+      "portable_sha256": "7bc525c57f4197e22faaeb3193b31f145e09337a72ca32199f7b6bc751458906"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/fixed_io_2ns.sdc",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/fixed_io_2ns.sdc",
+      "source_sha256": "12e91dc44dbd78b7a281d6f16bc56d5e58e7e92a19a21e528ebcda9593e4f751",
+      "portable_sha256": "12e91dc44dbd78b7a281d6f16bc56d5e58e7e92a19a21e528ebcda9593e4f751"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/tt_block_1x1_pg.def",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/tt_block_1x1_pg.def",
+      "source_sha256": "8553d36f040373e9f8be4cc072043e8ed0a5f77418ab58d0757d80473942299c",
+      "portable_sha256": "8553d36f040373e9f8be4cc072043e8ed0a5f77418ab58d0757d80473942299c"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/results/FINAL_clean_rerun/eval_eco/sta_base/clk_50.00MHz.sdc",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/results/FINAL_clean_rerun/eval_eco/sta_base/clk_50.00MHz.sdc",
+      "source_sha256": "b86b536bb202df2333c9e632c37b07124f27b17fa8929accdb4d2b870f1069f2",
+      "portable_sha256": "b86b536bb202df2333c9e632c37b07124f27b17fa8929accdb4d2b870f1069f2"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/results/FINAL_clean_rerun/eval_eco/sta_base/clk_100.00MHz.sdc",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/results/FINAL_clean_rerun/eval_eco/sta_base/clk_100.00MHz.sdc",
+      "source_sha256": "602685d32842bd4224e727295a0e003e9c382f0f2c78909f0e5b324714853939",
+      "portable_sha256": "602685d32842bd4224e727295a0e003e9c382f0f2c78909f0e5b324714853939"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/repair_v1.json",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/repair_v1.json",
+      "source_sha256": "caa05863abb2deedcf45d455f28abee8e5867705a8c3e8d264d4483e96105adf",
+      "portable_sha256": "275a8f8a02ca0d74c083eb5bf7d79873a0d02f716c2ee32c3c48acf0944b3f8e"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/results/repair_v1/implementation.sdc",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/results/repair_v1/implementation.sdc",
+      "source_sha256": "70acf2d24f336ee7b3e55b056eac1e93c83e91c245db4c8be8cd65accab5cc88",
+      "portable_sha256": "70acf2d24f336ee7b3e55b056eac1e93c83e91c245db4c8be8cd65accab5cc88"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/bridge/config_final_version.json",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/bridge/config_final_version.json",
+      "source_sha256": "4dacb50abefccdbabb20bf6f6c4013e2fd625d2bfbfe8deaa97add88fc8584e2",
+      "portable_sha256": "820fae720205e8b57b7f753090c1456e66828220965a533135cdd498d2172c67"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/bridge/fresh_flow.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/bridge/fresh_flow.py",
+      "source_sha256": "4478de049f10267f8e4e929c7a658c0e2a2f1d71cfdc43b34bcf2e0153fa0f8f",
+      "portable_sha256": "4478de049f10267f8e4e929c7a658c0e2a2f1d71cfdc43b34bcf2e0153fa0f8f"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/bridge/fixed_metal.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/bridge/fixed_metal.py",
+      "source_sha256": "303d5aff97615652dcc65f3333b0d9c3e5e73240e1db81526e7764e276c7d40e",
+      "portable_sha256": "303d5aff97615652dcc65f3333b0d9c3e5e73240e1db81526e7764e276c7d40e"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/bridge/mask_access.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/bridge/mask_access.py",
+      "source_sha256": "c19dbb47ffb10d4a866e1c6a9997b1ef7ed2e86fb4a6737e14a5f312a604006b",
+      "portable_sha256": "c19dbb47ffb10d4a866e1c6a9997b1ef7ed2e86fb4a6737e14a5f312a604006b"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/bridge/extend_wire.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/bridge/extend_wire.py",
+      "source_sha256": "d44b5ebd170e3993f7a114bc7fd16a610cbd4ba8e7d7f756bd3dfe7bcfc962cb",
+      "portable_sha256": "d44b5ebd170e3993f7a114bc7fd16a610cbd4ba8e7d7f756bd3dfe7bcfc962cb"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/hold/flow.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/hold/flow.py",
+      "source_sha256": "c34d1c0bd94a226c6e5503ae6ef75de3f4b15681144f30892da311dbbee026ba",
+      "portable_sha256": "c34d1c0bd94a226c6e5503ae6ef75de3f4b15681144f30892da311dbbee026ba"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/sta/evaluate.py",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/sta/evaluate.py",
+      "source_sha256": "63984acaa93a55804eeaab00b691ce288bab891f9818f460a65fd8716d101ee9",
+      "portable_sha256": "c63a617ebd263c073e1f1f06c350c7093d1d45bd9d4d48db343c4f46e0ecc11b"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/sta/checks.tcl",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/sta/checks.tcl",
+      "source_sha256": "da60f1fb4b7dab7801e09ba69a22f04b602efff75d30392d05307a222433d14d",
+      "portable_sha256": "da60f1fb4b7dab7801e09ba69a22f04b602efff75d30392d05307a222433d14d"
+    },
+    {
+      "file": "project/experiments/real_signoff_20261128/sta/measure.py",
+      "source_relative_to_verified_work": "experiments/real_signoff_20261128/sta/measure.py",
+      "source_sha256": "d973a25f5df85b2399a71fc8c581c6deb18156ab6c261937f66e2ef0a2a1baaa",
+      "portable_sha256": "d973a25f5df85b2399a71fc8c581c6deb18156ab6c261937f66e2ef0a2a1baaa"
+    },
+    {
+      "file": "project/experiments/real_signoff_20261128/sta/report.py",
+      "source_relative_to_verified_work": "experiments/real_signoff_20261128/sta/report.py",
+      "source_sha256": "569fd16f8912edf0d2e6037eb9eb87d71ba07415e68fc1a7c6e401e47a3f800f",
+      "portable_sha256": "569fd16f8912edf0d2e6037eb9eb87d71ba07415e68fc1a7c6e401e47a3f800f"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/resume_20261129/final_version/reload.tcl",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/resume_20261129/final_version/reload.tcl",
+      "source_sha256": "7a88f65fed1bf9e46c51b71874cc2268b03b65b5392ea11601dd23e77d211a46",
+      "portable_sha256": "43db73d83daaeaea3e8ddedf7f80e5ad116e25bffe1ceb3009c78e0da3b92db2"
+    },
+    {
+      "file": "project/experiments/signoff_fix_20261128/resume_20261129/final_version/policy.json",
+      "source_relative_to_verified_work": "experiments/signoff_fix_20261128/resume_20261129/final_version/policy.json",
+      "source_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "portable_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_hostif.sv",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_hostif.sv",
+      "source_sha256": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975",
+      "portable_sha256": "c313995eb743c100ecded0a52c83dd9bdd65b36dae63c58703bf36f1240dc975"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_mac.sv",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_mac.sv",
+      "source_sha256": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1",
+      "portable_sha256": "d552b71259d56dd1ad865cb7ffc72a70b334e472145a5a6108a04b3664e109a1"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_classifier.sv",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_classifier.sv",
+      "source_sha256": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453",
+      "portable_sha256": "b263eb3d7353a8d76a1cd39f0752eff69a20c59406e5b1fbf2c5f06a0efdf453"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_core.sv",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/rtl/tiny_bw_core.sv",
+      "source_sha256": "42019947f8de94f9b408852431600753d3d01db9aeefa18360b167e048619a78",
+      "portable_sha256": "d927e1cbdfa126dccd67ee564dbd5ec5df75805e54356302d4c0460b71c61b8a"
+    },
+    {
+      "file": "project/experiments/backend_full_explore_20261126/inputs/rtl/tt_um_tiny_bw_classifier.sv",
+      "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/inputs/rtl/tt_um_tiny_bw_classifier.sv",
+      "source_sha256": "bca4acbb5ef856fe6aa447ea70d2cd6f801070282a527c072d41cc246d7da92c",
+      "portable_sha256": "bca4acbb5ef856fe6aa447ea70d2cd6f801070282a527c072d41cc246d7da92c"
+    }
+  ]
+}

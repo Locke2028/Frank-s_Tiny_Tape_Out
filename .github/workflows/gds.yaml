@@ -3,45 +3,108 @@ name: gds
 on:
   push:
   workflow_dispatch:
+    inputs:
+      publish_viewer:
+        description: "Publish the freshly generated layout viewer (requires GitHub Pages setup)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-design-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/librelane/librelane@sha256:f91b21d75f79871f9ccf37451020b5d2f7b3236881a997ff709c561e8280a30f
+  PDK_REVISION: 8afc8346a57fe1ab7934ba5a6056ea8b43078e71
+  PDK_ROOT: ${{ github.workspace }}/.ci-pdk
 
 jobs:
   gds:
-    runs-on: ubuntu-26.04
+    name: Exact Classic + ECO + FixedMetal reproduction
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up original precheck Python version
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          submodules: recursive
-
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttsky27a
+          python-version: '3.11'
+      - name: Check UVM package and verified RTL identities (no simulation)
+        run: python UVM/run_regression.py --check-only
+      - name: Pull immutable EDA image
+        run: docker pull --platform linux/amd64 "$IMAGE"
+      - name: Restore exact PDK cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
-          pdk: sky130A
-
-  precheck:
-    needs: gds
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Run Tiny Tapeout Precheck
-        uses: TinyTapeout/tt-gds-action/precheck@ttsky27a
+          path: ${{ env.PDK_ROOT }}
+          key: sky130-ciel-v2.4.0-${{ env.PDK_REVISION }}-hd-io-pr-v1
+      - name: Acquire original Ciel/OpenPDKs revision
+        run: |
+          mkdir -p "$PDK_ROOT"
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -v "$PDK_ROOT:/pdk" "$IMAGE" \
+            ciel enable --pdk-root /pdk --pdk-family sky130 \
+            -l sky130_fd_sc_hd -l sky130_fd_io -l sky130_fd_pr "$PDK_REVISION"
+          python ci/verify_pdk.py --pdk-root "$PDK_ROOT"
+      - name: Rebuild baseline, replay ECO, sign off and compare all timing
+        run: |
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -v "$PWD:/work" -v "$PDK_ROOT:/pdk:ro" -w /work "$IMAGE" \
+            python3 backend/run.py --pdk-root /pdk --out build/final_version
+      - name: Run original 15-check Tiny Tapeout precheck
+        run: >-
+          python ci/precheck.py --image "$IMAGE" --pdk-root "$PDK_ROOT"
+          --final build/final_version/final --out build/final_version/precheck
+      - name: Package only freshly generated verified outputs
+        run: |
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e GITHUB_SHA -e GITHUB_REPOSITORY -e GITHUB_RUN_ID -e GITHUB_SERVER_URL \
+            -v "$PWD:/work" -w /work "$IMAGE" \
+            python3 ci/package_results.py --run build/final_version --out build/submission
+          cat build/final_version/reports/github_summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload final results and complete new run logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: final_version-results
+          path: build/final_version/
+          if-no-files-found: warn
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+      - name: Upload Tiny Tapeout submission
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tt_submission
+          path: build/submission/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload fresh layout render
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: gds_render
+          path: build/final_version/gds_render/
+          if-no-files-found: error
+          retention-days: 30
 
   gl_test:
-    needs: gds
-    runs-on: ubuntu-26.04
+    name: Template gate-level test (intentionally skipped; UVM is separate)
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
     steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
-      - name: GL test
-        uses: TinyTapeout/tt-gds-action/gl_test@ttsky27a
+      - run: echo "Template testbench is replaced by the separate UVM package."
 
   viewer:
     needs: gds
-    runs-on: ubuntu-26.04
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_viewer }}
+    runs-on: ubuntu-24.04
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      contents: read
+      pages: write
+      id-token: write
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttsky27a
+      - uses: TinyTapeout/tt-gds-action/viewer@c3bc88b5690120c76e1dbd802544452cd36fa40c

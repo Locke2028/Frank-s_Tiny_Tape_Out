@@ -1,42 +1,37 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Tiny NPU - exact final-design reproduction
 
-# Tiny Tapeout Verilog Project Template
+[![gds](../../actions/workflows/gds.yaml/badge.svg)](../../actions/workflows/gds.yaml)
 
-- [Read the documentation for project](docs/info.md)
+This repository contains the final Tiny NPU RTL, its independent UVM verification package, and the complete configuration/ECO recipe needed to rebuild the verified `ff_metal_batch3_core` physical design.
 
-## What is Tiny Tapeout?
+- `src/`: five final SystemVerilog sources. `src/config.json` records the final-RTL synthesis setup for reference; the exact workflow uses all configurations in `backend/`.
+- `UVM/`: the original six regression recipes, five module testbenches, portable VCS/URG runners and clearly labeled historical coverage evidence.
+- `backend/`: original baseline inputs, complete synthesis/placement/routing/signoff configurations, consolidated ECO delta, portable runner and strict comparison manifests.
+- `ci/`: fixed-environment setup, Tiny Tapeout precheck and artifact packaging.
+- `docs/info.md`: interface, command protocol and memory map.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## What GitHub generates
 
-To learn more and get started, visit https://tinytapeout.com.
+The `gds` workflow uses the pinned LibreLane 3.0.14 container and exact Ciel/OpenPDKs revision. It freshly runs all 76 Classic stages, checks the baseline and 61 design checkpoints, synthesizes the final RTL, applies the recorded ECO delta, checks the rebuilt candidate, runs 30 FixedMetal stages and the complete 650-point OpenSTA matrix. It also runs the original pinned Tiny Tapeout precheck.
 
-## Set up your Verilog project
+The workflow fails if final geometry/connectivity/parasitics or numerical timing results differ. Reference GDS/ODB/netlist files are not copied in as generated results. GDS timestamps and explicit run metadata are normalized only where documented. All 20,150 detailed STA reports must match the recorded reference bytes.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+Download `final_version-results` for generated final files, logs, step configurations, reports and detailed timing outputs. `tt_submission` contains the freshly generated submission GDS/LEF/powered netlist/OAS and project metadata. `gds_render` contains the fresh rendered layout. The optional browser viewer can be published by manually running `gds` with `publish_viewer` enabled after GitHub Pages is configured.
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+The template's RTL/cocotb test and gate-level test are explicitly skipped. They are not reported as passing UVM tests. Hosted CI does not run commercial VCS/Formality, regenerate SDF simulations, or replay power VCDs. Run the separate UVM package on a machine with the required tools; see [UVM/README.md](UVM/README.md).
 
-## Enable GitHub actions to build the results page
+## Reproduction boundaries
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+The original 12 failing exploratory timing stress points are retained; all 614 accepted timing points must pass. The original busy direct-formal-matching limitation is not relabeled as a hosted formal pass. Final file dates/paths and inherited intermediate route metrics can differ while exact design content and numeric timing remain checked. See [backend/README.md](backend/README.md) for comparison rules.
 
-## Resources
+The baseline RTL under `backend/` is intentionally different from the repaired final RTL in `src/`: it recreates the physical starting point used by the ECO recipe. Do not replace the baseline with final RTL or use the unmodified template's RTL-only hardening flow and expect the same layout.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Local execution
 
-## What next?
+Use the image and PDK pinned by `.github/workflows/gds.yaml`, mount this repository at `/work` and the PDK root at `/pdk`, then run:
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+```sh
+python3 backend/run.py --pdk-root /pdk --out build/final_version
+```
+
+Generated files stay under `build/` and are ignored by Git. No PDK, commercial tool binary, licence file, VDB or power VCD is stored in this repository.

@@ -1,17 +1,16 @@
 name: docs
-
 on:
   push:
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
   docs:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v7
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Build datasheet
+        uses: TinyTapeout/tt-gds-action/docs@c3bc88b5690120c76e1dbd802544452cd36fa40c
         with:
-          submodules: recursive
-
-      - name: Build docs
-        uses: TinyTapeout/tt-gds-action/docs@ttsky27a
+          tools-ref: 53ac72e47ea11d042505263ca35e0a7683d12a86
