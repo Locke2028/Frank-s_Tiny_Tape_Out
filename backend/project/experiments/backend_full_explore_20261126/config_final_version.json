@@ -163,5 +163,9 @@
   "GRT_ANTENNA_REPAIR_ITERS": 3,
   "GRT_ANTENNA_REPAIR_MARGIN": 10,
   "DRT_ANTENNA_REPAIR_ITERS": 3,
-  "DRT_ANTENNA_REPAIR_MARGIN": 10
+  "DRT_ANTENNA_REPAIR_MARGIN": 10,
+  "CELL_LEFS": [
+    "@PDK_ROOT@/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef",
+    "@PDK_ROOT@/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef"
+  ]
 }

@@ -175,5 +175,9 @@
     "max_ss_100C_1v60",
     "min_ff_n40C_1v95"
   ],
-  "//": "Final-RTL synthesis configuration for reference/manual use. GitHub runs backend/run.py with the separate recorded 12 ns Classic baseline, this final 10 ns synthesis setup, and FixedMetal/ECO configurations. A default Tiny Tapeout RTL-only run does not reproduce the ECO result."
+  "//": "Final-RTL synthesis configuration for reference/manual use. GitHub runs backend/run.py with the separate recorded 12 ns Classic baseline, this final 10 ns synthesis setup, and FixedMetal/ECO configurations. A default Tiny Tapeout RTL-only run does not reproduce the ECO result.",
+  "CELL_LEFS": [
+    "pdk_dir::libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef",
+    "pdk_dir::libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef"
+  ]
 }

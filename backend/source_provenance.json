@@ -1,13 +1,13 @@
 {
   "origin": "validated archive reproduction of ff_metal_batch3_core",
   "original_archive_sha256": "5600aa97706a0f39604d07efeb504c0a32572eb6cf4596cb38246786a744b15b",
-  "adaptation": "Only project, PDK and final RTL root paths replaced by explicit runtime tokens. Tool settings, baseline RTL and ECO delta unchanged.",
+  "adaptation": "Project, PDK and final RTL root paths use explicit runtime tokens. Original resolved CELL_LEFS order (fd before ef) is pinned in the baseline and final synthesis configurations to remove filesystem enumeration dependence; all tool setting values, baseline RTL and ECO data are unchanged.",
   "files": [
     {
       "file": "project/experiments/backend_full_explore_20261126/config_final_version.json",
       "source_relative_to_verified_work": "experiments/backend_full_explore_20261126/config_final_version.json",
       "source_sha256": "983eb630294c203b9bf1841dbac7656470e775be5371a3edae1c3e429ed1bbd3",
-      "portable_sha256": "7bc525c57f4197e22faaeb3193b31f145e09337a72ca32199f7b6bc751458906"
+      "portable_sha256": "04e9f3703266b67e2f20389d5bfb0dd9ad75bd5ec3d762d79215ce065c0b5c0c"
     },
     {
       "file": "project/experiments/backend_full_explore_20261126/inputs/fixed_io_2ns.sdc",
@@ -37,7 +37,7 @@
       "file": "project/experiments/signoff_fix_20261128/repair_v1.json",
       "source_relative_to_verified_work": "experiments/signoff_fix_20261128/repair_v1.json",
       "source_sha256": "caa05863abb2deedcf45d455f28abee8e5867705a8c3e8d264d4483e96105adf",
-      "portable_sha256": "275a8f8a02ca0d74c083eb5bf7d79873a0d02f716c2ee32c3c48acf0944b3f8e"
+      "portable_sha256": "be3138b014940af39d0bed6adeb80c8baca883f7e428033d42a926ddca779960"
     },
     {
       "file": "project/experiments/signoff_fix_20261128/results/repair_v1/implementation.sdc",
