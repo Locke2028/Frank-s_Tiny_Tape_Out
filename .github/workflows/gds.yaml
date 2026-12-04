@@ -50,7 +50,7 @@ jobs:
             ciel enable --pdk-root /pdk --pdk-family sky130 \
             -l sky130_fd_sc_hd -l sky130_fd_io -l sky130_fd_pr "$PDK_REVISION"
           python ci/verify_pdk.py --pdk-root "$PDK_ROOT"
-      - name: Rebuild baseline, replay ECO, sign off and compare all timing
+      - name: Rebuild baseline, replay ECO and verify all 614 signoff points
         run: |
           docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
             -e HOME=/tmp -v "$PWD:/work" -v "$PDK_ROOT:/pdk:ro" -w /work "$IMAGE" \

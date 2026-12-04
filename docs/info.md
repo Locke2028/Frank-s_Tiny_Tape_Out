@@ -4,7 +4,7 @@ Tiny NPU classifies a 16-bit binary input vector into one of two classes. Each c
 
 The core uses rotating weight/pixel banks and six clock-gated data groups. Host control remains on the main clock. The top-level reset asserts asynchronously and releases through a two-stage, opposite-edge reset circuit. A start command is followed by 34 rising-edge intervals before the controller finishes both scores.
 
-The verified physical target is `ff_metal_batch3_core`. Its implementation includes recorded ECO changes, including the busy-mirror implementation. The repository's GitHub workflow reconstructs the original Classic baseline, applies the hash-checked ECO recipe, then runs FixedMetal signoff and the full timing matrix. It does not substitute the default template flow or a saved final GDS.
+The verified physical target is `ff_metal_batch3_core`. Its implementation includes recorded ECO changes, including the busy-mirror implementation. The repository's GitHub workflow reconstructs the original Classic baseline, applies the hash-checked ECO recipe, then runs FixedMetal signoff and the 614-point formal timing matrix. It does not substitute the default template flow or a saved final GDS.
 
 ## How to test
 
@@ -34,7 +34,9 @@ Weight loading is streaming: send all eight bytes in order for each class, with 
 
 The actual UVM suites and original regression parameters are in `UVM/`. GitHub deliberately skips the template's cocotb RTL and gate-level tests. UVM requires a local VCS/URG installation; the repository distinguishes archived verification evidence from newly generated backend results.
 
-The metadata clock frequency is the 100 MHz final timing reference. The historical physical baseline was built at 12 ns and final constraints use 10 ns; the full recorded timing matrix includes additional frequencies and stress conditions. Reported timing is valid under the corresponding recorded constraints, not an unspecified IO load.
+The metadata clock frequency is the 100 MHz timing reference. The historical physical baseline was built with a 12 ns clock period; final-RTL reference synthesis uses 10 ns. Formal STA checks 50 and 100 MHz under the recorded constraints. Reported timing is valid for those clock, IO and load settings.
+
+Formal signoff runs all 614 retained timing points and requires each one to pass. It does not execute the `unc_hold_0.5` and `joint_hold_stress` families. The original 650-point extended matrix is historical evidence and is no longer run by the signoff workflow; the scope change does not mean its 12 recorded stress violations have been fixed.
 
 ## External hardware
 

@@ -12,9 +12,9 @@ This repository contains the final Tiny NPU RTL, its independent UVM verificatio
 
 ## What GitHub generates
 
-The `gds` workflow uses the pinned LibreLane 3.0.14 container and exact Ciel/OpenPDKs revision. It freshly runs all 76 Classic stages, checks the baseline and 61 design checkpoints, synthesizes the final RTL, applies the recorded ECO delta, checks the rebuilt candidate, runs 30 FixedMetal stages and the complete 650-point OpenSTA matrix. It also runs the original pinned Tiny Tapeout precheck.
+The `gds` workflow uses the pinned LibreLane 3.0.14 container and exact Ciel/OpenPDKs revision. It freshly runs all 76 Classic stages, checks the baseline and 61 design checkpoints, synthesizes the final RTL, applies the recorded ECO delta, checks the rebuilt candidate, runs 30 FixedMetal stages and the 614-point formal OpenSTA signoff matrix. It also runs the original pinned Tiny Tapeout precheck.
 
-The workflow fails if final geometry/connectivity/parasitics or numerical timing results differ. Reference GDS/ODB/netlist files are not copied in as generated results. GDS timestamps and explicit run metadata are normalized only where documented. All 20,150 detailed STA reports must match the recorded reference bytes.
+The workflow fails if final geometry/connectivity/parasitics or numerical timing results differ. Reference GDS/ODB/netlist files are not copied in as generated results. GDS timestamps and explicit run metadata are normalized only where documented. Every one of the 614 executed timing points must pass, and all 19,034 corresponding detailed STA reports must match the recorded reference bytes.
 
 Download `final_version-results` for generated final files, logs, step configurations, reports and detailed timing outputs. `tt_submission` contains the freshly generated submission GDS/LEF/powered netlist/OAS and project metadata. `gds_render` contains the fresh rendered layout. The optional browser viewer can be published by manually running `gds` with `publish_viewer` enabled after GitHub Pages is configured.
 
@@ -22,7 +22,7 @@ The template's RTL/cocotb test and gate-level test are explicitly skipped. They 
 
 ## Reproduction boundaries
 
-The original 12 failing exploratory timing stress points are retained; all 614 accepted timing points must pass. The original busy direct-formal-matching limitation is not relabeled as a hosted formal pass. Final file dates/paths and inherited intermediate route metrics can differ while exact design content and numeric timing remain checked. See [backend/README.md](backend/README.md) for comparison rules.
+Formal signoff does not execute `unc_hold_0.5` or `joint_hold_stress`. The 650-point extended matrix remains historical evidence and is no longer run by the signoff workflow. Its 12 recorded failures are not repaired or relabeled as passes by this scope change. The original busy direct-formal-matching limitation is not relabeled as a hosted formal pass. Final file dates/paths and inherited intermediate route metrics can differ while exact design content and numeric timing remain checked. See [backend/README.md](backend/README.md) for comparison rules.
 
 The baseline RTL under `backend/` is intentionally different from the repaired final RTL in `src/`: it recreates the physical starting point used by the ECO recipe. Do not replace the baseline with final RTL or use the unmodified template's RTL-only hardening flow and expect the same layout.
 

@@ -5,6 +5,10 @@ import re
 from pathlib import Path
 
 
+def signoff_scope():
+    return load(Path(__file__).resolve().parent / 'project/experiments/signoff_fix_20261128/sta/signoff_scope.json')
+
+
 def digest(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -91,8 +95,12 @@ def verify_design(final, reference, project, reports):
 
 
 def verify_sta(folder, reference, reports):
+    scope = signoff_scope()
+    excluded = set(scope['excluded_cases'])
     actual = load(folder / 'rows.json')
-    expected = load(reference / 'sta_rows.json')
+    expected = [r for r in load(reference / 'sta_rows.json') if r['case'] not in excluded]
+    if len(expected) != scope['expected_points']:
+        raise ValueError('Reference point count differs from the declared final signoff scope')
     key = lambda row: (row['frequency'], row['case'], row['corner'])
     keys = list(map(key, actual))
     if len(keys)!=len(set(keys)) or set(keys)!=set(map(key,expected)):
@@ -104,7 +112,10 @@ def verify_sta(folder, reference, reports):
         if content != old[key(row)]:
             differences.append({'point':key(row),'new':content,'reference':old[key(row)]})
     save(reports / 'sta_numeric_differences.json', differences)
-    expected_hashes = load(reference / 'sta_report_hashes.json')
+    expected_hashes = {name:sha for name,sha in load(reference / 'sta_report_hashes.json').items()
+                       if Path(name).parts[1] not in excluded}
+    if len(expected_hashes) != scope['expected_reports']:
+        raise ValueError('Reference report count differs from the declared final signoff scope')
     actual_names = {str(p.relative_to(folder)) for p in folder.rglob('*.rpt')}
     mismatches = []
     for name, wanted in expected_hashes.items():
@@ -116,10 +127,9 @@ def verify_sta(folder, reference, reports):
          'extra':sorted(actual_names-set(expected_hashes))})
     if differences or mismatches or actual_names!=set(expected_hashes):
         raise ValueError('STA numerical results or detailed reports differ from ff_metal_batch3_core')
-    accepted = [r for r in actual if r['case'] not in ('unc_hold_0.5','joint_hold_stress')]
-    if not all(r['passed'] for r in accepted):
-        raise ValueError('An accepted STA point failed')
+    if not all(r['passed'] for r in actual):
+        raise ValueError('A final signoff point failed')
     return {'points':len(actual), 'passing':sum(r['passed'] for r in actual),
-            'accepted_points':len(accepted), 'accepted_passing':sum(r['passed'] for r in accepted),
+            'accepted_points':len(actual), 'accepted_passing':sum(r['passed'] for r in actual),
             'reference_equal':True, 'raw_reports_identical':len(expected_hashes),
-            'stress_failures':[key(r) for r in actual if not r['passed']]}
+            'scope':scope, 'failures':[key(r) for r in actual if not r['passed']]}

@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 import traceback
-from verify import digest, load, save, verify_design, verify_sta
+from verify import digest, load, save, signoff_scope, verify_design, verify_sta
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -104,9 +104,10 @@ def main():
     logs = out/'logs';logs.mkdir(exist_ok=True)
     reports = out/'reports';reports.mkdir(exist_ok=True)
     state = {'status':'running','started_utc':utc(),'target':'ff_metal_batch3_core','tag':TAG,
-             'method':'Fresh Classic baseline, strict baseline hash, recorded consolidated ECO delta, fresh FixedMetal signoff, full STA.',
+             'method':'Fresh Classic baseline, strict baseline hash, recorded consolidated ECO delta, fresh FixedMetal signoff, 614-point final STA scope.',
              'project_input_source':'repository sources and ECO recipe; no historical run outputs','stages':[],'checks':{},
-             'scope':{'uvm':'Sources and archived evidence are in UVM/; VCS is not executed by this backend workflow.',
+             'scope':{'sta':signoff_scope(),
+                      'uvm':'Sources and archived evidence are in UVM/; VCS is not executed by this backend workflow.',
                       'formal_sdf':'Archived formal/SDF evidence is not presented as a new GitHub commercial-tool run.',
                       'power':'No power VCD replay is claimed by this backend workflow.'}}
     def record():save(report,state)
@@ -175,7 +176,7 @@ def main():
             raise RuntimeError('A final physical signoff check failed')
         state['checks']['final_design'] = verify_design(final,HERE/'reference',project,reports);record()
         sta = out/'sta'
-        run('sta_650',[sys.executable,project/SIGNOFF/'sta/evaluate.py','--mode','full','--jobs','1','--final',final,'--out',sta])
+        run('sta_614',[sys.executable,project/SIGNOFF/'sta/evaluate.py','--mode','full','--jobs','1','--final',final,'--out',sta])
         correct_fanout_report(sta)
         state['checks']['sta'] = verify_sta(sta,HERE/'reference',reports);record()
         shutil.copytree(final,out/'final')
@@ -184,7 +185,8 @@ def main():
             'Fresh RTL-to-Classic build, recorded ECO replay and FixedMetal signoff completed.',
             'All 61 Classic checkpoints, the baseline DEF, all 3 ECO candidate files and final RTL synthesis match their reference hashes.',
             'Final cell locations, routing, netlists, GDS geometry, parasitics and delay data match ff_metal_batch3_core.',
-            'All 650 STA points and 20,150 detailed reports match; 614 accepted points pass. The same 12 exploratory stress failures are retained.',
+            'All 614 final-signoff STA points pass and match the reference; all 19,034 detailed reports match byte-for-byte.',
+            'The unc_hold_0.5 and joint_hold_stress families are not executed in final signoff. Historical expanded-matrix evidence is preserved; its violations are not claimed to be repaired.',
             'Only documented timestamps/paths are normalized for design comparison. Inherited historical routing metrics are reported separately.',
             'UVM sources/evidence are in UVM/. This cloud backend does not claim a new VCS/Formality/SDF/power run.',
             '', 'Machine-readable result: reports/reproduction.json', 'Fresh final deliverables: final/', 'Full stage logs: logs/ and project/']

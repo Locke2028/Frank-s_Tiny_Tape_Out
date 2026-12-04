@@ -17,6 +17,8 @@ import measure as original
 import report as historical
 
 CHECKS = HERE / "checks.tcl"
+SCOPE_FILE = HERE / "signoff_scope.json"
+SIGNOFF_SCOPE = json.loads(SCOPE_FILE.read_text())
 PVT = ("ff_n40C_1v95", "tt_025C_1v80", "ss_100C_1v60")
 CORNERS = tuple(rc + "_" + pvt for rc in ("min", "nom", "max") for pvt in PVT)
 LOW = "max_ss_100C_1v40"
@@ -152,7 +154,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     plans = {n: s["settings"] for n,s in original.scenarios().items()}
     plans.update(EXTRA)
-    queue = choose(args, plans)
+    excluded = set(SIGNOFF_SCOPE["excluded_cases"])
+    requested = choose(args, plans)
+    if args.mode == "point" and any(p[0] in excluded for p in requested):
+        parser.error("Requested case is outside final signoff scope: " + str(sorted(excluded)))
+    queue = [p for p in requested if p[0] not in excluded]
+    if not queue or len(queue) != len(set(queue)):
+        raise ValueError("Empty or duplicated signoff points")
+    if args.mode == "full" and len(queue) != SIGNOFF_SCOPE["expected_points"]:
+        raise ValueError("Final signoff point count differs from the declared scope")
     net = only_file(final / "nl", "*.v")
     resets = reset_tree(net)
     design_hash = original.digest(net)
@@ -167,12 +177,13 @@ def main():
     hashes[str(net)] = design_hash
     checks = CHECKS.read_text()
     base = {f:(original.OLD / ("clk_{:.2f}MHz.sdc".format(f))).read_text() for f in set(x[1] for x in queue)}
-    stamp = original.digest(Path(__file__)) + original.digest(CHECKS)
+    stamp = original.digest(Path(__file__)) + original.digest(CHECKS) + original.digest(SCOPE_FILE)
     source_dir = out / "scripts"
     source_dir.mkdir(exist_ok=True)
-    for source in (Path(__file__), CHECKS, Path(original.__file__), Path(historical.__file__)):
+    for source in (Path(__file__), CHECKS, SCOPE_FILE, Path(original.__file__), Path(historical.__file__)):
         shutil.copyfile(source, source_dir / source.name)
     original.save(out / "manifest.json", dict(final=str(final), inputs=hashes, reset_groups=resets, mode=args.mode,
+                  signoff_scope=SIGNOFF_SCOPE,
                   queue=queue, tool=subprocess.check_output(["sta","-version"], text=True).strip(),
                   base_sdc_sha256={f:hashlib.sha256(t.encode()).hexdigest() for f,t in base.items()}, script_signature=stamp))
     def work(point):
@@ -208,6 +219,8 @@ def main():
                 "PASS" if row["passed"] else "FAIL",row["paths"]["setup"]["slack_ns"],row["paths"]["hold"]["slack_ns"],row["endpoint_counts"]),flush=True)
     original.save(out/"rows.json",finished)
     print("COMPLETE {}/{} passing".format(sum(r["passed"] for r in finished),len(finished)),flush=True)
+    if not all(r["passed"] for r in finished):
+        raise SystemExit("A final signoff point failed; inspect rows.json and the detailed reports")
 
 
 if __name__ == "__main__":

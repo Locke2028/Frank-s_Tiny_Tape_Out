@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Package only the fresh, verified results into Tiny Tapeout artifacts."""
-import argparse,hashlib,json,os,re,shutil,subprocess
+import argparse,hashlib,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];TOP='tt_um_tiny_bw_classifier'
+sys.path.insert(0,str(ROOT/'backend'))
+from verify import signoff_scope
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def save(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
 p=argparse.ArgumentParser();p.add_argument('--run',default='build/final_version');p.add_argument('--out',default='build/submission');args=p.parse_args()
@@ -11,6 +13,11 @@ if ROOT not in run.parents or ROOT not in out.parents:raise SystemExit('Generate
 if out.exists():raise SystemExit('Refusing to overwrite existing submission output')
 result=json.loads((run/'reports/reproduction.json').read_text());pre=json.loads((run/'precheck/summary.json').read_text())
 if result.get('status')!='passed' or not pre.get('passed') or pre.get('checks_passed')!=15:raise SystemExit('A fresh successful backend and all 15 prechecks are required')
+scope=signoff_scope();sta=result['checks']['sta']
+if (sta.get('scope')!=scope or sta.get('points')!=scope['expected_points']
+    or sta.get('passing')!=scope['expected_points'] or sta.get('raw_reports_identical')!=scope['expected_reports']
+    or not sta.get('reference_equal') or sta.get('failures')):
+ raise SystemExit('All points and reports in the current final signoff scope must pass and match')
 final=run/'final';out.mkdir(parents=True);sub=out/'tt_submission';sub.mkdir()
 manifest={}
 for view,suffix,dest in [('gds','.gds','.gds'),('lef','.lef','.lef'),('pnl','.pnl.v','.v')]:
@@ -32,5 +39,5 @@ shutil.copytree(ROOT/'docs',out/'docs')
 render=run/'gds_render';render.mkdir();shutil.copyfile(final/'render'/(TOP+'.png'),render/'gds_render.png')
 save(run/'reports/submission_manifest.json',manifest)
 summary=run/'reports/github_summary.md'
-summary.write_text('# Final Tiny NPU build\n\n- Fresh Classic + ECO + FixedMetal design matches the reference.\n- All 20,150 detailed STA reports match byte-for-byte.\n- Timing: 614/614 accepted points pass; the original 12 exploratory stress failures are retained.\n- Tiny Tapeout precheck: 15/15 pass.\n- Template RTL and gate-level tests are skipped; no new hosted UVM/commercial verification run is claimed.\n\nArtifacts: `final_version-results`, `tt_submission`, `gds_render`.\n')
+summary.write_text('# Final Tiny NPU build\n\n- Fresh Classic + ECO + FixedMetal design matches the reference.\n- All 19,034 detailed STA reports match byte-for-byte.\n- Timing: 614/614 final signoff points pass.\n- The two additional 0.5 ns hold stress families are not executed; historical expanded-matrix evidence is preserved, not repaired.\n- Tiny Tapeout precheck: 15/15 pass.\n- Template RTL and gate-level tests are skipped; no new hosted UVM/commercial verification run is claimed.\n\nArtifacts: `final_version-results`, `tt_submission`, `gds_render`.\n')
 print(json.dumps({'status':'passed','submission':str(out),'files':manifest},indent=2))

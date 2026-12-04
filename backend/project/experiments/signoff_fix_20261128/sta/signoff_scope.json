@@ -1,0 +1,10 @@
+{
+  "name": "final_signoff",
+  "expected_points": 614,
+  "expected_reports": 19034,
+  "excluded_cases": [
+    "unc_hold_0.5",
+    "joint_hold_stress"
+  ],
+  "reason": "The two additional 0.5 ns hold stress families are outside the selected final signoff scope and are not executed. All 614 executed points must pass. Historical 650-point results are preserved; this scope change does not repair the historical stress violations."
+}

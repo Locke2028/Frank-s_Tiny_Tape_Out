@@ -85,7 +85,7 @@
       "file": "project/experiments/signoff_fix_20261128/sta/evaluate.py",
       "source_relative_to_verified_work": "experiments/signoff_fix_20261128/sta/evaluate.py",
       "source_sha256": "63984acaa93a55804eeaab00b691ce288bab891f9818f460a65fd8716d101ee9",
-      "portable_sha256": "c63a617ebd263c073e1f1f06c350c7093d1d45bd9d4d48db343c4f46e0ecc11b"
+      "portable_sha256": "c746b2b1f18a6cc673f1ef5221ac6b31470e7ea3740415df1698ea32ca4356ff"
     },
     {
       "file": "project/experiments/signoff_fix_20261128/sta/checks.tcl",
@@ -147,5 +147,15 @@
       "source_sha256": "bca4acbb5ef856fe6aa447ea70d2cd6f801070282a527c072d41cc246d7da92c",
       "portable_sha256": "bca4acbb5ef856fe6aa447ea70d2cd6f801070282a527c072d41cc246d7da92c"
     }
-  ]
+  ],
+  "signoff_scope_update": {
+    "scope_file": "project/experiments/signoff_fix_20261128/sta/signoff_scope.json",
+    "formal_points": 614,
+    "formal_reports": 19034,
+    "excluded_cases": [
+      "unc_hold_0.5",
+      "joint_hold_stress"
+    ],
+    "change": "User-selected final signoff executes only the 614 accepted points; historical 650-point references and their report hashes remain unchanged. No physical design or timing constraint values are altered."
+  }
 }
